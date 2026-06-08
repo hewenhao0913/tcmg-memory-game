@@ -223,6 +223,7 @@ function renderDeck(deck) {
   els.board.style.setProperty("--mobile-cols", mobileCols);
   els.board.style.setProperty("--board-min-width", `${Math.max(320, level.cols * minCardWidth + (level.cols - 1) * 10)}px`);
   els.board.style.setProperty("--board-max-width", `${Math.max(320, level.cols * maxCardWidth + (level.cols - 1) * 12)}px`);
+  els.board.dataset.cardCount = String(deck.length);
 
   deck.forEach((card) => {
     const button = document.createElement("button");

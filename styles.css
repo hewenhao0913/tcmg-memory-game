@@ -630,11 +630,66 @@ button {
 }
 
 .portrait svg {
-  width: min(88%, 108px);
+  width: min(94%, 138px);
   max-height: 100%;
   height: auto;
   display: block;
   filter: drop-shadow(0 5px 0 rgba(35, 76, 91, 0.15));
+}
+
+.game-board[data-card-count="4"] {
+  width: min(100%, 560px);
+  --portrait-size: 190px;
+}
+
+.game-board[data-card-count="6"] {
+  width: min(100%, 650px);
+  --portrait-size: 158px;
+}
+
+.game-board[data-card-count="12"] {
+  --portrait-size: 132px;
+}
+
+.game-board[data-card-count="4"] .card-button,
+.game-board[data-card-count="6"] .card-button {
+  aspect-ratio: 0.78;
+}
+
+.game-board[data-card-count="4"] .card-front,
+.game-board[data-card-count="6"] .card-front {
+  padding: clamp(6px, 1vw, 10px);
+}
+
+.game-board[data-card-count="4"] .portrait,
+.game-board[data-card-count="6"] .portrait {
+  padding-top: clamp(2px, 0.5vw, 6px);
+}
+
+.game-board[data-card-count="4"] .portrait svg,
+.game-board[data-card-count="6"] .portrait svg,
+.game-board[data-card-count="12"] .portrait svg {
+  width: min(106%, var(--portrait-size));
+}
+
+.game-board[data-card-count="4"] .leader-name {
+  min-height: 48px;
+}
+
+.game-board[data-card-count="4"] .leader-name strong {
+  font-size: clamp(16px, 2.2vw, 21px);
+}
+
+.game-board[data-card-count="4"] .leader-name small {
+  font-size: clamp(11px, 1.3vw, 14px);
+}
+
+.game-board[data-card-count="6"] .leader-name strong {
+  font-size: clamp(14px, 1.7vw, 18px);
+}
+
+.game-board[data-card-count="6"] .leader-name small {
+  font-size: clamp(10px, 1.15vw, 13px);
 }
 
 .leader-name {
@@ -1033,6 +1088,39 @@ button {
 
   .portrait svg {
     width: min(76%, 58px);
+  }
+
+  .game-board[data-card-count="4"] {
+    --portrait-size: 118px;
+  }
+
+  .game-board[data-card-count="6"] {
+    --portrait-size: 92px;
+  }
+
+  .game-board[data-card-count="4"] .card-button {
+    aspect-ratio: 0.78;
+  }
+
+  .game-board[data-card-count="6"] .card-button {
+    aspect-ratio: 0.84;
+  }
+
+  .game-board[data-card-count="4"] .portrait svg,
+  .game-board[data-card-count="6"] .portrait svg {
+    width: min(104%, var(--portrait-size));
+  }
+
+  .game-board[data-card-count="4"] .leader-name {
+    min-height: 34px;
+  }
+
+  .game-board[data-card-count="4"] .leader-name strong {
+    font-size: 13px;
+  }
+
+  .game-board[data-card-count="4"] .leader-name small {
+    font-size: 9px;
   }
 
   .leader-name {
