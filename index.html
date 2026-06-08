@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天成醫療記憶翻牌</title>
+    <link rel="stylesheet" href="styles.css?v=13" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="top-bar" aria-label="遊戲狀態">
+        <div class="brand-badge">
+          <span class="brand-icon">✚</span>
+          <div>
+            <p>TCMG Memory</p>
+            <h1>天成醫療翻牌</h1>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-pill">
+            <span>關卡</span>
+            <strong id="levelText">1</strong>
+          </div>
+          <div class="stat-pill coin-pill">
+            <span>分數</span>
+            <strong id="scoreText">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span>時間</span>
+            <strong id="timeText">60</strong>
+          </div>
+          <button class="icon-button" id="pauseButton" type="button" aria-label="暫停">Ⅱ</button>
+        </div>
+      </section>
+
+      <section class="play-layout">
+        <aside class="side-rail left-rail" aria-label="玩家狀態">
+          <article class="panel profile-panel">
+            <div class="panel-title">PROFILE</div>
+            <div class="avatar-row" aria-hidden="true">
+              <span class="mini-avatar avatar-blue">徐</span>
+              <span class="mini-avatar avatar-pink">張</span>
+              <span class="mini-avatar avatar-gold">醫</span>
+            </div>
+            <div class="name-plate">TCMG TEAM</div>
+            <button class="primary-button" id="newGameButton" type="button">▶ NEW GAME</button>
+          </article>
+
+          <article class="panel reward-panel">
+            <div class="panel-title">REWARD</div>
+            <div class="reward-row">
+              <span class="reward-token">1000</span>
+              <span>每對配對</span>
+            </div>
+            <div class="reward-row">
+              <span class="reward-token">x2</span>
+              <span>連擊加成</span>
+            </div>
+          </article>
+        </aside>
+
+        <section class="board-panel" aria-label="翻牌遊戲區">
+          <div class="board-header">
+            <div class="panel-title level-title" id="levelBadge">LEVEL 1</div>
+            <div class="lulu-mascot" aria-label="LuLu 馬爾濟斯狗頭">
+              <span class="lulu-ear left"></span>
+              <span class="lulu-ear right"></span>
+              <span class="lulu-face">
+                <span class="lulu-eye left"></span>
+                <span class="lulu-eye right"></span>
+                <span class="lulu-nose"></span>
+                <span class="lulu-mouth"></span>
+              </span>
+              <span class="lulu-name">LuLu</span>
+            </div>
+            <div class="stars" aria-hidden="true">
+              <span>★</span>
+              <span>★</span>
+              <span>★</span>
+            </div>
+            <p id="roundText">2 x 2 ｜ 2 對</p>
+          </div>
+
+          <div class="message-bar" id="messageBar">準備記住牌面</div>
+          <div class="board-wrap">
+            <div class="game-board" id="gameBoard" aria-label="卡牌區"></div>
+          </div>
+
+          <div class="board-footer">
+            <div>
+              <span>已配對</span>
+              <strong id="matchedText">0/2</strong>
+            </div>
+            <div>
+              <span>翻錯</span>
+              <strong id="missText">0</strong>
+            </div>
+            <div>
+              <span>連擊</span>
+              <strong id="streakText">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-rail right-rail" aria-label="關卡與任務">
+          <article class="panel daily-panel">
+            <div class="panel-title">LEVELS</div>
+            <div class="level-grid" id="levelGrid"></div>
+          </article>
+
+          <article class="panel mission-panel">
+            <div class="panel-title">MISSIONS</div>
+            <div class="mission-row">
+              <span class="mission-icon">★</span>
+              <div>
+                <strong>CARE</strong>
+                <small>完成本關</small>
+              </div>
+            </div>
+            <div class="mission-row">
+              <span class="mission-icon coin">S</span>
+              <div>
+                <strong>SCORE</strong>
+                <small>分數累積</small>
+              </div>
+            </div>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="modal">
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="panel-title" id="modalKicker">LEVEL WIN</div>
+        <div class="win-stars" aria-hidden="true">
+          <span>★</span>
+          <span>★</span>
+          <span>★</span>
+        </div>
+        <h2 id="modalTitle">第 1 關完成</h2>
+        <p id="modalText">分數 +2000</p>
+        <div class="modal-actions">
+          <button class="danger-button" id="quitButton" type="button">✕ 結束</button>
+          <button class="primary-button" id="continueButton" type="button">✓ 下一關</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js?v=13"></script>
+  </body>
+</html>
